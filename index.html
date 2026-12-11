@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026级成长档案</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#26221c;--mute:#8a8279;--line:#e8e3da;--accent:#2f6b4f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+header{padding:22px 18px 14px;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+h1{margin:0;font-size:21px;letter-spacing:.5px}
+.sub{color:var(--mute);font-size:12.5px;margin-top:5px}
+.classes{display:flex;gap:8px;padding:0 18px 12px;overflow:auto}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13.5px;white-space:nowrap;cursor:pointer}
+.pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{padding:4px 14px 40px}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.nm{font-size:15.5px}.meta{color:var(--mute);font-size:12px;margin-top:3px}
+.chev{color:#c9c3b8}
+.empty{text-align:center;color:var(--mute);padding:60px 20px;font-size:13.5px;line-height:1.9}
+</style></head><body>
+<header><h1>2026 级 · 成长档案</h1><div class="sub">钱老师 · 二班 / 三班 / 四班</div></header>
+<div class="classes" id="classes"></div>
+<main id="list"></main>
+<script>
+const DATA=window.ARCHIVE||{classes:[]};
+let cur=DATA.classes[0]?DATA.classes[0].name:'';
+function draw(){
+  document.getElementById('classes').innerHTML=DATA.classes.map(c=>`<div class="pill ${c.name===cur?'on':''}" onclick="cur='${c.name}';draw()">${c.name} <span style="opacity:.6">${c.students.length}</span></div>`).join('');
+  const c=DATA.classes.find(x=>x.name===cur);
+  const l=document.getElementById('list');
+  if(!c||!c.students.length){l.innerHTML='<div class="empty">这个班还没有录入学生<br>钱老师把名单发给我就会出现在这里</div>';return;}
+  l.innerHTML=c.students.map(s=>`<div class="card"><div><div class="nm">${s.name}</div><div class="meta">${(s.records||[]).length} 条成长记录</div></div><div class="chev">›</div></div>`).join('');
+}
+draw();
+</script></body></html>
