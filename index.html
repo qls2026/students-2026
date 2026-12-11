@@ -52,7 +52,8 @@ main{padding:12px 12px 40px}
 .badge.late{background:#fdf3e3;color:#b57324}
 .mk{font-size:10.5px;background:#fbeceb;color:var(--hot);padding:1px 6px;border-radius:5px}
 .cell .av{font-size:15px}
-.rimg{width:100%;border-radius:12px;margin-top:10px;display:block;background:#eee}
+.rthumb{margin-top:10px;display:block;width:88px;height:117px;border-radius:10px;overflow:hidden;background:#e8e8e8}
+.rthumb img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:auto}
 
 </style></head><body>
 <header>
@@ -153,7 +154,7 @@ function open_(cn,nm){
    ${(s.records||[]).map(r=>{
      const mk=(s.marks||{})[r.tag+'|'+r.date];
      return `<div class="rec"><div class="rh"><span>${r.date}</span><span class="tag">${r.tag}</span>${mk?'<span class="mk">超时</span>':''}</div>
-       <div class="rt">${r.title}</div>${r.note?`<div class="rn">${r.note}</div>`:''}${r.img?`<img class="rimg" src="${r.img}" alt="">`:''}</div>`;}).join('')
+       <div class="rt">${r.title}</div>${r.note?`<div class="rn">${r.note}</div>`:''}${r.img?`<div class="rthumb"><img src="${r.img}" alt=""></div>`:''}</div>`;}).join('')
    ||'<div class="rec"><div class="rn" style="color:var(--mute)">还没有记录</div></div>'}`;
   document.getElementById('sheet').classList.add('on');
 }
