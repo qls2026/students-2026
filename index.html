@@ -1,33 +1,93 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2026级成长档案</title>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2026级 · 成长档案</title>
 <style>
-:root{--bg:#f6f5f2;--card:#fff;--ink:#26221c;--mute:#8a8279;--line:#e8e3da;--accent:#2f6b4f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
-header{padding:22px 18px 14px;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
-h1{margin:0;font-size:21px;letter-spacing:.5px}
-.sub{color:var(--mute);font-size:12.5px;margin-top:5px}
-.classes{display:flex;gap:8px;padding:0 18px 12px;overflow:auto}
-.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13.5px;white-space:nowrap;cursor:pointer}
-.pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-main{padding:4px 14px 40px}
-.card{background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.nm{font-size:15.5px}.meta{color:var(--mute);font-size:12px;margin-top:3px}
-.chev{color:#c9c3b8}
-.empty{text-align:center;color:var(--mute);padding:60px 20px;font-size:13.5px;line-height:1.9}
+:root{--bg:#f7f6f3;--card:#fff;--ink:#25211c;--mute:#8d857a;--line:#e9e4db;--accent:#2f6b4f;--warn:#b4632a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 -apple-system,"PingFang SC",sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:rgba(247,246,243,.92);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 14px) 16px 10px}
+h1{margin:0;font-size:19px;letter-spacing:.6px;font-weight:600}
+.sub{color:var(--mute);font-size:12.5px;margin-top:4px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:10px 16px 12px;-webkit-overflow-scrolling:touch}
+.tab{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13.5px;color:#5b554b}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.search{margin:0 16px 6px}
+.search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-size:14px;outline:0;font-family:inherit}
+main{padding:4px 12px 60px}
+.group{color:var(--mute);font-size:12px;padding:14px 6px 6px;letter-spacing:.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:11px 13px;display:flex;align-items:center;gap:11px}
+.num{flex:none;width:26px;color:#b9b1a5;font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums}
+.body{flex:1;min-width:0}
+.nm{font-size:15.5px;font-weight:500}
+.meta{color:var(--mute);font-size:12px;margin-top:2px}
+.score{flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.sc{font-size:17px;font-weight:600;color:var(--accent)}
+.sc.low{color:var(--warn)}
+.flag{font-size:10.5px;color:var(--warn);border:1px solid #efd9c6;background:#fdf5ee;border-radius:6px;padding:1px 5px;display:inline-block;margin-top:3px}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+.sheet.open{display:block}
+.sheet .top{position:sticky;top:0;background:rgba(247,246,243,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;display:flex;align-items:center;gap:12px}
+.back{color:var(--accent);font-size:15px;border:0;background:none;padding:0;font-family:inherit}
+.profile{padding:18px 18px 10px}
+.pn{font-size:24px;font-weight:600;letter-spacing:1px}
+.pm{color:var(--mute);font-size:12.5px;margin-top:6px}
+.chip{display:inline-block;font-size:11.5px;color:#6f675c;background:#f0ece4;border-radius:6px;padding:2px 7px;margin-right:6px}
+.tl{padding:6px 18px 50px}
+.rec{position:relative;padding:0 0 20px 18px;border-left:1.5px solid var(--line)}
+.rec:last-child{border-left-color:transparent}
+.dot{position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:#cbd6ce;border:2px solid var(--bg)}
+.rd{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.rt{font-size:15px;margin-top:3px;font-weight:500}
+.rn{font-size:13.5px;color:#5d564c;margin-top:3px;white-space:pre-wrap}
+.tag{font-size:11px;color:var(--accent);background:#eaf2ec;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.rec img{max-width:100%;border-radius:10px;margin-top:8px;border:1px solid var(--line);display:block}
+.empty{color:var(--mute);font-size:13px;padding:40px 6px;text-align:center;line-height:1.9}
+footer{color:#c3bcb0;font-size:11.5px;text-align:center;padding:0 0 30px}
 </style></head><body>
-<header><h1>2026 级 · 成长档案</h1><div class="sub">钱老师 · 二班 / 三班 / 四班</div></header>
-<div class="classes" id="classes"></div>
+<header><h1>2026 级 · 成长档案</h1><div class="sub" id="sub">钱老师</div></header>
+<div class="tabs" id="tabs"></div>
+<div class="search"><input id="q" placeholder="搜索学生姓名"></div>
 <main id="list"></main>
+<footer id="foot"></footer>
+<div class="sheet" id="sheet"><div class="top"><button class="back" onclick="closeSheet()">‹ 返回</button><div id="st" style="font-size:13px;color:var(--mute)"></div></div><div id="detail"></div></div>
 <script>
-const DATA=window.ARCHIVE||{classes:[]};
-let cur=DATA.classes[0]?DATA.classes[0].name:'';
-function draw(){
-  document.getElementById('classes').innerHTML=DATA.classes.map(c=>`<div class="pill ${c.name===cur?'on':''}" onclick="cur='${c.name}';draw()">${c.name} <span style="opacity:.6">${c.students.length}</span></div>`).join('');
-  const c=DATA.classes.find(x=>x.name===cur);
-  const l=document.getElementById('list');
-  if(!c||!c.students.length){l.innerHTML='<div class="empty">这个班还没有录入学生<br>钱老师把名单发给我就会出现在这里</div>';return;}
-  l.innerHTML=c.students.map(s=>`<div class="card"><div><div class="nm">${s.name}</div><div class="meta">${(s.records||[]).length} 条成长记录</div></div><div class="chev">›</div></div>`).join('');
+const DATA={"classes":[{"name":"二班","students":[{"no":1,"name":"陈睿诚","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"29502"},{"no":2,"name":"陈彧","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"20208"},{"no":3,"name":"狄瑾栩","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"24745"},{"no":4,"name":"黄翊宸","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"21056"},{"no":5,"name":"李奇谦","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"20740"},{"no":6,"name":"李文楷","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"28464"},{"no":7,"name":"刘忻呈","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"26079"},{"no":8,"name":"刘学谦","sex":"男","score":93,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 93","note":"未在规定时间内完成全部60题"}],"code":"22128"},{"no":9,"name":"潘之来","sex":"男","score":99,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 99","note":""}],"code":"26039"},{"no":10,"name":"全成","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"27702"},{"no":11,"name":"田展吉","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"25661"},{"no":12,"name":"吴嘉彦","sex":"男","score":99,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 99","note":""}],"code":"29990"},{"no":13,"name":"夏至煊","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"25271"},{"no":14,"name":"谢瑞临","sex":"男","score":null,"mark":"","records":[],"code":"29797"},{"no":15,"name":"杨智勋","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"28697"},{"no":16,"name":"叶方硕","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"24611"},{"no":17,"name":"叶均睿","sex":"男","score":96,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 96","note":"未在规定时间内完成全部60题"}],"code":"25271"},{"no":18,"name":"叶睦铖","sex":"男","score":84,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 84","note":"未在规定时间内完成全部60题"}],"code":"26319"},{"no":19,"name":"叶廷知","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"27034"},{"no":20,"name":"张熙泽","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"25070"},{"no":21,"name":"张正哲","sex":"男","score":88,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 88","note":"未在规定时间内完成全部60题"}],"code":"22241"},{"no":22,"name":"郑前进","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"21396"},{"no":23,"name":"郑睿钧","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"28616"},{"no":24,"name":"周潘豪","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"24982"},{"no":25,"name":"朱槿煜","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"28216"},{"no":26,"name":"陈佳雨","sex":"女","score":97,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 97","note":""}],"code":"24460"},{"no":27,"name":"陈霖","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"28797"},{"no":28,"name":"陈其玮","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"27351"},{"no":29,"name":"陈沁冉","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"28890"},{"no":30,"name":"程书妤","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"27884"},{"no":31,"name":"戴安冉","sex":"女","score":null,"mark":"","records":[],"code":"26730"},{"no":32,"name":"高艺伊","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"25719"},{"no":33,"name":"黄梓珊","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"22030"},{"no":34,"name":"林洛汐","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"26419"},{"no":35,"name":"罗景心","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"27519"},{"no":36,"name":"施晴","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"29814"},{"no":37,"name":"王依诺","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"24180"},{"no":38,"name":"项婧祎","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"29991"},{"no":39,"name":"徐子舒","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"29966"},{"no":40,"name":"应真","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"26187"},{"no":41,"name":"祝子淇","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"21304"}]},{"name":"三班","students":[{"no":1,"name":"蔡铭桓","sex":"男","score":99,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 99","note":"未在规定时间内完成全部60题"}],"code":"31592"},{"no":2,"name":"陈嘉旭","sex":"男","score":80,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 80","note":"未在规定时间内完成全部60题"}],"code":"31240"},{"no":3,"name":"陈盛晰","sex":"男","score":94,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 94","note":"未在规定时间内完成全部60题"}],"code":"37536"},{"no":4,"name":"陈天宇","sex":"男","score":99,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 99","note":""}],"code":"30740"},{"no":5,"name":"戴君昱","sex":"男","score":97,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 97","note":""}],"code":"30127"},{"no":6,"name":"戴以恒","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"32471"},{"no":7,"name":"戴奕阳","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"33627"},{"no":8,"name":"胡霁阳","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"37042"},{"no":9,"name":"胡了熙","sex":"男","score":95,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 95","note":"未在规定时间内完成全部60题"}],"code":"33026"},{"no":10,"name":"黄慕喆","sex":"男","score":99,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 99","note":""}],"code":"33045"},{"no":11,"name":"黄奕恺","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"39751"},{"no":12,"name":"林一燊","sex":"男","score":53,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 53","note":"未在规定时间内完成全部60题"}],"code":"31713"},{"no":13,"name":"刘子寒","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"32635"},{"no":14,"name":"柳恺伦","sex":"男","score":96,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 96","note":""}],"code":"31083"},{"no":15,"name":"吕奕扬","sex":"男","score":96,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 96","note":"未在规定时间内完成全部60题"}],"code":"39760"},{"no":16,"name":"潘烁","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"36341"},{"no":17,"name":"王锦辰","sex":"男","score":97,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 97","note":""}],"code":"37375"},{"no":18,"name":"王跃达","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"33941"},{"no":19,"name":"温子焓","sex":"男","score":99,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 99","note":""}],"code":"33588"},{"no":20,"name":"谢承恩","sex":"男","score":95,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 95","note":"未在规定时间内完成全部60题"}],"code":"32619"},{"no":21,"name":"许嘉言","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"36254"},{"no":22,"name":"姚卓扬","sex":"男","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"37588"},{"no":23,"name":"叶允皓","sex":"男","score":98,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 98","note":"未在规定时间内完成全部60题"}],"code":"38642"},{"no":24,"name":"朱沐栩","sex":"男","score":94,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 94","note":"未在规定时间内完成全部60题"}],"code":"34047"},{"no":25,"name":"陈思言","sex":"女","score":58,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 58","note":"未在规定时间内完成全部60题"}],"code":"34558"},{"no":26,"name":"戴星柔","sex":"女","score":99,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 99","note":""}],"code":"39959"},{"no":27,"name":"侯安然","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"34317"},{"no":28,"name":"金轩宇","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"30429"},{"no":29,"name":"李籽茜","sex":"女","score":85,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 85","note":"未在规定时间内完成全部60题"}],"code":"32475"},{"no":30,"name":"林谨诺","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"37281"},{"no":31,"name":"林瑾涵","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"34080"},{"no":32,"name":"倪沐冉","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"33151"},{"no":33,"name":"阮定尔","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"31987"},{"no":34,"name":"吴沐橙","sex":"女","score":96,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 96","note":"未在规定时间内完成全部60题"}],"code":"37239"},{"no":35,"name":"吴昕冉","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"38224"},{"no":36,"name":"俞弈昕","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"31146"},{"no":37,"name":"张芝砚","sex":"女","score":99,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 99","note":""}],"code":"30893"},{"no":38,"name":"郑安然","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"32761"},{"no":39,"name":"郑祎苒","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"35241"},{"no":40,"name":"朱琳萱","sex":"女","score":100,"mark":"","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 100","note":""}],"code":"32065"},{"no":41,"name":"朱若熙","sex":"女","score":91,"mark":"X","records":[{"date":"2026-12-11","tag":"口算测评","title":"8分钟60题 · 得分 91","note":"未在规定时间内完成全部60题"}],"code":"38852"}]},{"name":"四班","students":[]}],"updated":"2026-12-11"};
+let cur=DATA.classes[0].name;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){
+  $('sub').textContent='钱老师 · '+DATA.classes.map(c=>c.name).join(' / ')+' · 更新于 '+DATA.updated;
+  $('tabs').innerHTML=DATA.classes.map(c=>`<div class="tab ${c.name===cur?'on':''}" onclick="cur='${c.name}';render()">${c.name} <span style="opacity:.65">${c.students.length}</span></div>`).join('');
+  const q=$('q').value.trim();
+  const list=DATA.classes.filter(c=>q?!0:c.name===cur).map(c=>{
+    const ss=c.students.filter(s=>!q||s.name.includes(q)||String(s.no)===q);
+    if(!ss.length)return '';
+    return (q?`<div class="group">${c.name}</div>`:'')+ss.map(s=>{
+      const sc=s.score==null?'':`<div class="sc ${s.score<60?'low':''}">${s.score}</div>`;
+      const fl=s.mark==='X'?`<div class="flag">超时未完成</div>`:'';
+      return `<div class="card" onclick="open_('${c.name}','${esc(s.name)}')"><div class="num">${s.no}</div><div class="body"><div class="nm">${esc(s.name)}</div><div class="meta">${s.sex} · ${s.records.length} 条记录</div></div><div class="score">${sc}${fl}</div></div>`;
+    }).join('');
+  }).join('');
+  $('list').innerHTML=list||'<div class="empty">没有找到这位同学</div>';
+  const tot=DATA.classes.reduce((a,c)=>a+c.students.length,0);
+  $('foot').textContent='共 '+tot+' 名学生 · 档案由钱老师管理';
 }
-draw();
+function open_(cls,name){
+  const c=DATA.classes.find(x=>x.name===cls),s=c.students.find(x=>x.name===name);
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  $('st').textContent=cls+' · '+name;
+  $('detail').innerHTML=`<div class="profile"><div class="pn">${esc(s.name)}</div>
+  <div class="pm">${cls} · ${s.no}号 · ${s.sex} · 识别码 ${s.code}</div></div>
+  <div class="tl">${s.records.length?s.records.map(r=>`<div class="rec"><div class="dot"></div>
+    <div class="rd">${esc(r.date)}</div>
+    <div class="rt">${esc(r.title)}${r.tag?`<span class="tag">${esc(r.tag)}</span>`:''}</div>
+    ${r.note?`<div class="rn">${esc(r.note)}</div>`:''}
+    ${r.img?`<img src="${esc(r.img)}" loading="lazy" alt="">`:''}</div>`).join(''):'<div class="empty">还没有成长记录</div>'}</div>`;
+  $('sheet').classList.add('open');window.scrollTo(0,0);
+}
+function closeSheet(){$('sheet').classList.remove('open');}
+$('q').addEventListener('input',render);
+render();
 </script></body></html>
