@@ -40,6 +40,12 @@ main{padding:12px 12px 40px}
 .tag{background:#f1efe9;padding:1px 7px;border-radius:6px;color:#5c564e}
 .rt{margin-top:7px;font-size:14.5px;font-weight:500;line-height:1.5}
 .rn{margin-top:5px;font-size:12.5px;color:var(--hot);line-height:1.5}
+.names{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.names .nmc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;transition:.12s}
+.names .nmc:active{transform:scale(.97)}
+.names .nmc b{display:block;font-size:15px;font-weight:600}
+.names .nmc span{display:block;margin-top:3px;font-size:11px;color:var(--mute)}
+.names .nmc i{font-style:normal;color:var(--gold);font-size:11px}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);font-size:13px;padding:50px 10px;line-height:2}
 .chips{margin-top:8px;display:flex;gap:8px}
 .chip{font-size:12px;padding:5px 11px;border-radius:9px;background:#efece6;color:#6b645c;cursor:pointer}
@@ -68,7 +74,7 @@ main{padding:12px 12px 40px}
 <header>
 <div class="top"><h1>成长档案 · 2026 级</h1><span class="stat" id="stat"></span></div>
 <div class="tabs" id="tabs"></div>
-<div class="tools"><input id="q" placeholder="搜姓名 / 学号 / 超时"></div>
+<div class="tools"><input id="q" placeholder="搜姓名 / 学号 / 标签 / 备注（如：超前完成整本口算）"></div>
 <div class="chips"><span class="chip" id="chipTO" onclick="toggleTO()">超时 0 人</span></div>
 </header>
 <main><div class="grid" id="grid"></div></main>
@@ -83,7 +89,7 @@ let cur=DATA.classes[0].name;
 function drawTabs(){
   document.getElementById('tabs').innerHTML=DATA.classes.map(c=>{
     const n=c.students.length;
-    return `<div class="tab ${c.name===cur?'on':''}" onclick="cur='${c.name}';toMode=false;document.getElementById('chipTO').classList.remove('on');draw();">${c.name}<span class="n">${n}</span></div>`;
+    return `<div class="tab ${c.name===cur?'on':''}" onclick="cur='${c.name}';toMode=false;document.getElementById('q').value='';document.getElementById('chipTO').classList.remove('on');draw();">${c.name}<span class="n">${n}</span></div>`;
   }).join('');
 }
 
@@ -147,8 +153,26 @@ function draw(){
 
   const c=DATA.classes.find(x=>x.name===cur)||{students:[]};
   document.getElementById('stat').textContent=`${c.students.length} 人`;
+  /* 按记录标签/标题搜索：列出所有班中命中该关键词的学生名单 */
+  if(q&&q!=='超时'){
+    const hits=[];
+    DATA.classes.forEach(cl=>cl.students.forEach(s=>(s.records||[]).forEach(r=>{
+      if((r.tag||'').includes(q)||(r.title||'').includes(q)) hits.push({cn:cl.name,s,r});
+    })));
+    if(hits.length){
+      const seen={},uniq=[];
+      hits.forEach(h=>{const k=h.cn+'|'+h.s.name;if(!seen[k]){seen[k]=1;uniq.push(h);}});
+      uniq.sort((a,b)=>a.cn<b.cn?-1:a.cn>b.cn?1:a.s.no-b.s.no);
+      document.getElementById('stat').textContent=`${uniq.length} 人`;
+      grid.innerHTML=`<div class="names"><div style="grid-column:1/-1;font-size:13px;color:var(--mute);margin-bottom:2px">「${q}」共 <b style="color:var(--ink)">${uniq.length}</b> 人（${hits.length} 条记录）</div>`+
+        uniq.map(h=>`<div class="nmc" onclick="open_('${h.cn}','${h.s.name}')"><b>${h.s.name}</b><span>${h.cn} ${h.s.no}</span><i>${hits.filter(x=>x.cn===h.cn&&x.s.name===h.s.name).length} 条</i></div>`).join('')+
+        '</div>';
+      return;
+    }
+  }
+
   let list=c.students;
-  if(q) list=list.filter(s=>s.name.includes(q)||String(s.no)===q||(q==='超时'&&s.marks&&Object.keys(s.marks).length));
+  if(q) list=list.filter(s=>s.name.includes(q)||String(s.no)===q||(q==='超时'&&s.marks&&Object.keys(s.marks).length)||(s.records||[]).some(r=>(r.tag||'').includes(q)||(r.title||'').includes(q)));
   grid.innerHTML=list.length?list.map(s=>renderCell(cur,s)).join(''):
     '<div class="empty">没有找到「'+q+'」</div>';
 }
