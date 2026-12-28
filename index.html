@@ -137,26 +137,15 @@ function draw(){
   const grid=document.getElementById('grid');
   const q=(document.getElementById('q').value||'').trim();
 
-  if(toMode){
-    const ss=sessions().filter(x=>x.items.some(i=>i.s.marks&&i.s.marks[x.tag+'|'+x.date]));
-    chip.classList.add('on');
-    if(!ss.length){grid.innerHTML='<div class="empty">还没有超时记录</div>';return;}
-    grid.innerHTML=ss.map(x=>{
-      const items=x.items.filter(i=>i.s.marks&&i.s.marks[x.tag+'|'+x.date])
-        .sort((a,b)=>a.cn<b.cn?-1:a.s.no-b.s.no);
-      return `<div class="tobox"><div class="toth">${x.tag} · ${x.date} · 超时 ${items.length} 人</div>`+
-        items.map(i=>`<div class="ctorow" onclick="open_('${i.cn}','${i.s.name}')"><b style="background:${CCOL[i.cn]}">${i.cn}</b><span>${i.s.no} ${i.s.name}</span></div>`).join('')+
-        '</div>';
-    }).join('');
-    return;
-  }
   chip.classList.remove('on');
+  if(toMode) toMode=false;
 
   const c=DATA.classes.find(x=>x.name===cur)||{students:[]};
   document.getElementById('stat').textContent=`${c.students.length} 人`;
   /* 按记录标签/标题/备注搜索：列出所有班中命中该关键词的学生名单（分班分组） */
-  const nameHit=DATA.classes.some(cl=>cl.students.some(s=>s.name.includes(q)||String(s.no)===q));
-  if(q&&!nameHit){
+  const _q=q;
+  const nameHit=DATA.classes.some(cl=>cl.students.some(s=>s.name.includes(_q)||String(s.no)===_q));
+  if(_q&&!nameHit){
     const hits=[];
     DATA.classes.forEach(cl=>cl.students.forEach(s=>{
       if(q==='超时'){
