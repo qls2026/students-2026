@@ -155,18 +155,26 @@ function draw(){
   const c=DATA.classes.find(x=>x.name===cur)||{students:[]};
   document.getElementById('stat').textContent=`${c.students.length} 人`;
   /* 按记录标签/标题/备注搜索：列出所有班中命中该关键词的学生名单（分班分组） */
-  if(q&&q!=='超时'){
+  const nameHit=DATA.classes.some(cl=>cl.students.some(s=>s.name.includes(q)||String(s.no)===q));
+  if(q&&!nameHit){
     const hits=[];
-    DATA.classes.forEach(cl=>cl.students.forEach(s=>(s.records||[]).forEach(r=>{
-      if((r.tag||'').includes(q)||(r.title||'').includes(q)||(r.note||'').includes(q)) hits.push({cn:cl.name,s,r});
-    })));
+    DATA.classes.forEach(cl=>cl.students.forEach(s=>{
+      if(q==='超时'){
+        if(s.marks&&Object.keys(s.marks).length) hits.push({cn:cl.name,s,r:{tag:'超时',title:'超时',note:''}});
+        return;
+      }
+      (s.records||[]).forEach(r=>{
+        if((r.tag||'').includes(q)||(r.title||'').includes(q)||(r.note||'').includes(q)) hits.push({cn:cl.name,s,r});
+      });
+    }));
     if(hits.length){
       const seen={},uniq=[];
       hits.forEach(h=>{const k=h.cn+'|'+h.s.name;if(!seen[k]){seen[k]=1;uniq.push(h);}});
       uniq.sort((a,b)=>ORDER.indexOf(a.cn)-ORDER.indexOf(b.cn)||a.s.no-b.s.no);
       document.getElementById('stat').textContent=`${uniq.length} 人`;
       const byCls={};uniq.forEach(h=>{(byCls[h.cn]=byCls[h.cn]||[]).push(h);});
-      grid.innerHTML=`<div class="names"><div style="grid-column:1/-1;font-size:13px;color:var(--mute);margin-bottom:2px">「${q}」共 <b style="color:var(--ink)">${uniq.length}</b> 人（${hits.length} 条记录）</div>`+
+      const sub=q==='超时'?'曾超时':(hits.length!==uniq.length?hits.length+' 条记录':'');
+      grid.innerHTML=`<div class="names"><div style="grid-column:1/-1;font-size:13px;color:var(--mute);margin-bottom:2px">「${q}」共 <b style="color:var(--ink)">${uniq.length}</b> 人${sub?'（'+sub+'）':''}</div>`+
         ORDER.filter(cn=>byCls[cn]).map(cn=>`<div style="grid-column:1/-1;font-size:13px;font-weight:600;margin:6px 0 2px">${cn} · ${byCls[cn].length} 人</div>`+
           byCls[cn].map(h=>`<div class="nmc" onclick="open_('${h.cn}','${h.s.name}')"><b>${h.s.name}</b><span>${h.cn} ${h.s.no}</span><i>${hits.filter(x=>x.cn===h.cn&&x.s.name===h.s.name).length} 条</i></div>`).join('')).join('')+
         '</div>';
@@ -175,7 +183,7 @@ function draw(){
   }
 
   let list=c.students;
-  if(q) list=list.filter(s=>s.name.includes(q)||String(s.no)===q||(q==='超时'&&s.marks&&Object.keys(s.marks).length)||(s.records||[]).some(r=>(r.tag||'').includes(q)||(r.title||'').includes(q)));
+  if(q) list=list.filter(s=>s.name.includes(q)||String(s.no)===q||(!nameHit&&(s.records||[]).some(r=>(r.tag||'').includes(q)||(r.title||'').includes(q)||(r.note||'').includes(q))));
   grid.innerHTML=list.length?list.map(s=>renderCell(cur,s)).join(''):
     '<div class="empty">没有找到「'+q+'」</div>';
 }
